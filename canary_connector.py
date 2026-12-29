@@ -47,7 +47,12 @@ class CanaryConnector(BaseConnector):
         if response.status_code == 200:
             return RetVal(phantom.APP_SUCCESS, {})
 
-        return RetVal(action_result.set_status(phantom.APP_ERROR, "Empty response and no information in the header"), None)
+        return RetVal(
+            action_result.set_status(
+                phantom.APP_ERROR, "Empty response and no information in the header"
+            ),
+            None,
+        )
 
     def _process_html_response(self, response, action_result):
         # An html response, treat it like an error
@@ -73,14 +78,21 @@ class CanaryConnector(BaseConnector):
         try:
             resp_json = r.json()
         except Exception as e:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Unable to parse JSON response. Error: {e!s}"), None)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Unable to parse JSON response. Error: {e!s}"
+                ),
+                None,
+            )
 
         # Please specify the status codes here
         if 200 <= r.status_code < 399:
             return RetVal(phantom.APP_SUCCESS, resp_json)
 
         # You should process the error returned in the json
-        message = "Error from server. Status Code: {} Data from server: {}".format(r.status_code, r.text.replace("{", "{{").replace("}", "}}"))
+        message = "Error from server. Status Code: {} Data from server: {}".format(
+            r.status_code, r.text.replace("{", "{{").replace("}", "}}")
+        )
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), None)
 
@@ -130,7 +142,9 @@ class CanaryConnector(BaseConnector):
         try:
             request_func = getattr(requests, method)
         except AttributeError:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json
+            )
 
         # Create a URL to connect to
         url = "https://" + domain + ".canary.tools/api/v1" + endpoint
@@ -144,7 +158,12 @@ class CanaryConnector(BaseConnector):
                 **kwargs,
             )
         except requests.exceptions.RequestException:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, "Unable to connect to the Canary server"), resp_json)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, "Unable to connect to the Canary server"
+                ),
+                resp_json,
+            )
 
         return self._process_response(r, action_result)
 
@@ -170,9 +189,13 @@ class CanaryConnector(BaseConnector):
             if response.get("result") == "success":
                 return action_result.set_status(phantom.APP_SUCCESS)
             else:
-                return action_result.set_status(phantom.APP_ERROR, "Error while communicating with Canary API")
+                return action_result.set_status(
+                    phantom.APP_ERROR, "Error while communicating with Canary API"
+                )
         else:
-            return action_result.set_status(phantom.APP_ERROR, "Error while communicating with Canary API")
+            return action_result.set_status(
+                phantom.APP_ERROR, "Error while communicating with Canary API"
+            )
 
         # For now return Error with a message, in case of success we don't set the message, but use the summary
         # return action_result.set_status(phantom.APP_ERROR, "Action not yet implemented")
@@ -192,7 +215,9 @@ class CanaryConnector(BaseConnector):
         self.save_progress("Connecting to endpoint")
         # Make rest call
 
-        ret_val, response = self._make_rest_call(endpoint, action_result, headers=None, method="get", data=payload)
+        ret_val, response = self._make_rest_call(
+            endpoint, action_result, headers=None, method="get", data=payload
+        )
 
         if response["is_ip_ignored"]:
             return action_result.set_status(phantom.APP_SUCCESS, "IP is on global IgnoreList")
@@ -201,7 +226,9 @@ class CanaryConnector(BaseConnector):
         elif not response["is_whitelist_enabled"]:
             return action_result.set_status(phantom.APP_SUCCESS, "IgnoreList is NOT enabled!")
         else:
-            return action_result.set_status(phantom.APP_ERROR, "Error while communicating with Canary API")
+            return action_result.set_status(
+                phantom.APP_ERROR, "Error while communicating with Canary API"
+            )
 
     def _handle_remove_ignored_ip(self, param):
         # Implement the handler here
@@ -218,12 +245,18 @@ class CanaryConnector(BaseConnector):
         self.save_progress("Connecting to endpoint")
         # Make rest call
 
-        ret_val, response = self._make_rest_call(endpoint, action_result, headers=None, method="post", data=payload)
+        ret_val, response = self._make_rest_call(
+            endpoint, action_result, headers=None, method="post", data=payload
+        )
 
         if response["result"] == "success":
-            return action_result.set_status(phantom.APP_SUCCESS, "Successfully removed IP from global IgnoreList")
+            return action_result.set_status(
+                phantom.APP_SUCCESS, "Successfully removed IP from global IgnoreList"
+            )
         else:
-            return action_result.set_status(phantom.APP_ERROR, "Error while communicating with Canary API")
+            return action_result.set_status(
+                phantom.APP_ERROR, "Error while communicating with Canary API"
+            )
 
     def _handle_add_ignore_list(self, param):
         # Implement the handler here
@@ -241,12 +274,18 @@ class CanaryConnector(BaseConnector):
         self.save_progress("Connecting to endpoint")
         # Make rest call
 
-        ret_val, response = self._make_rest_call(endpoint, action_result, headers=None, method="post", data=payload)
+        ret_val, response = self._make_rest_call(
+            endpoint, action_result, headers=None, method="post", data=payload
+        )
 
         if response["result"] == "success":
-            return action_result.set_status(phantom.APP_SUCCESS, "Successfully added IP to global IgnoreList")
+            return action_result.set_status(
+                phantom.APP_SUCCESS, "Successfully added IP to global IgnoreList"
+            )
         else:
-            return action_result.set_status(phantom.APP_ERROR, "Error while communicating with Canary API")
+            return action_result.set_status(
+                phantom.APP_ERROR, "Error while communicating with Canary API"
+            )
 
     def _handle_list_incidents(self, param):
         # Implement the handler here
@@ -269,7 +308,9 @@ class CanaryConnector(BaseConnector):
 
         # make rest call
         self.save_progress("Connecting to endpoint")
-        ret_val, response = self._make_rest_call(endpoint, action_result, headers=None, method="get")
+        ret_val, response = self._make_rest_call(
+            endpoint, action_result, headers=None, method="get"
+        )
 
         if phantom.is_fail(ret_val):
             return action_result.get_status()
@@ -282,9 +323,13 @@ class CanaryConnector(BaseConnector):
             if response.get("result") == "success":
                 return action_result.set_status(phantom.APP_SUCCESS)
             else:
-                return action_result.set_status(phantom.APP_ERROR, "Error while communicating with Canary API")
+                return action_result.set_status(
+                    phantom.APP_ERROR, "Error while communicating with Canary API"
+                )
         else:
-            return action_result.set_status(phantom.APP_ERROR, "Error while communicating with Canary API")
+            return action_result.set_status(
+                phantom.APP_ERROR, "Error while communicating with Canary API"
+            )
 
         # For now return Error with a message, in case of success we don't set the message, but use the summary
         # return action_result.set_status(phantom.APP_ERROR, "Action not yet implemented")
@@ -302,7 +347,9 @@ class CanaryConnector(BaseConnector):
         self.save_progress("Connecting to endpoint")
 
         # make rest call
-        ret_val, response = self._make_rest_call(endpoint, action_result, headers=None, method="get")
+        ret_val, response = self._make_rest_call(
+            endpoint, action_result, headers=None, method="get"
+        )
 
         if phantom.is_fail(ret_val):
             return action_result.get_status()
@@ -314,7 +361,12 @@ class CanaryConnector(BaseConnector):
             container["name"] = incident["summary"]
             container["source_data_identifier"] = incident["id"]
             container["artifacts"] = []
-            artifact = {"label": "report", "type": "incident", "name": "incident report", "description": "Artifact added by Canary App"}
+            artifact = {
+                "label": "report",
+                "type": "incident",
+                "name": "incident report",
+                "description": "Artifact added by Canary App",
+            }
             rawFields = {}
             rawFields["sourceAddress"] = incident["description"]["src_host"]
             rawFields["sourcePort"] = incident["description"]["src_port"]
@@ -333,7 +385,12 @@ class CanaryConnector(BaseConnector):
             if len(incident["description"]["events"]) >= 1:
                 for event in incident["description"]["events"]:
                     self.save_progress("Processing Event in Incident")
-                    artifact = {"label": "report", "type": "incident", "name": "incident event", "description": "Artifact added by Canary App"}
+                    artifact = {
+                        "label": "report",
+                        "type": "incident",
+                        "name": "incident event",
+                        "description": "Artifact added by Canary App",
+                    }
                     artifact["cef"] = event
                     container["artifacts"].append(artifact)
             self.save_progress("Saving container and adding artifacts...")
@@ -375,7 +432,9 @@ class CanaryConnector(BaseConnector):
         # optional_parameter = param.get('optional_parameter', 'default_value')
 
         # make rest call
-        ret_val, response = self._make_rest_call(endpoint, action_result, headers=None, method="post", data=payload)
+        ret_val, response = self._make_rest_call(
+            endpoint, action_result, headers=None, method="post", data=payload
+        )
 
         if phantom.is_fail(ret_val):
             return action_result.get_status()
@@ -392,9 +451,13 @@ class CanaryConnector(BaseConnector):
             if response.get("result") == "success":
                 return action_result.set_status(phantom.APP_SUCCESS)
             else:
-                return action_result.set_status(phantom.APP_ERROR, "Error while communicating with Canary API")
+                return action_result.set_status(
+                    phantom.APP_ERROR, "Error while communicating with Canary API"
+                )
         else:
-            return action_result.set_status(phantom.APP_ERROR, "Error while communicating with Canary API")
+            return action_result.set_status(
+                phantom.APP_ERROR, "Error while communicating with Canary API"
+            )
 
     def handle_action(self, param):
         ret_val = phantom.APP_SUCCESS
@@ -468,7 +531,9 @@ if __name__ == "__main__":
     argparser.add_argument("input_test_json", help="Input Test JSON file")
     argparser.add_argument("-u", "--username", help="username", required=False)
     argparser.add_argument("-p", "--password", help="password", required=False)
-    argparser.add_argument("-v", "--verify", action="store_true", help="verify", required=False, default=False)
+    argparser.add_argument(
+        "-v", "--verify", action="store_true", help="verify", required=False, default=False
+    )
 
     args = argparser.parse_args()
     session_id = None
