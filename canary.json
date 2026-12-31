@@ -14,8 +14,8 @@
     "utctime_updated": "2026-07-21T05:00:29.332564Z",
     "package_name": "phantom_canary",
     "main_module": "canary_connector.py",
-    "python_version": "3",
-    "min_phantom_version": "5.5.0",
+    "python_version": "3.9, 3.13",
+    "min_phantom_version": "7.0.0",
     "fips_compliant": false,
     "app_wizard_version": "1.0.0",
     "contributors": [

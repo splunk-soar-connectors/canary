@@ -4,7 +4,7 @@ Publisher: Splunk Community <br>
 Connector Version: 2.1.2 <br>
 Product Vendor: ThinkST <br>
 Product Name: Canary <br>
-Minimum Product Version: 5.5.0
+Minimum Product Version: 7.0.0
 
 This app supports ingestion and investigative actions on the ThinkST Canary API Service
 
