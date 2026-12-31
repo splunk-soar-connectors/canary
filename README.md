@@ -1,7 +1,7 @@
 # Canary for SOAR
 
 Publisher: Splunk Community <br>
-Connector Version: 2.1.2 <br>
+Connector Version: 2.2.0 <br>
 Product Vendor: ThinkST <br>
 Product Name: Canary <br>
 Minimum Product Version: 7.0.0
