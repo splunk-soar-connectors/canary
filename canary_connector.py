@@ -1,4 +1,4 @@
-# File: canary_connector.py
+# This source file is canary_connector.py.
 #
 # Copyright (c) 2019-2026 Splunk Inc.
 #
@@ -198,7 +198,6 @@ class CanaryConnector(BaseConnector):
             )
 
         # For now return Error with a message, in case of success we don't set the message, but use the summary
-        # return action_result.set_status(phantom.APP_ERROR, "Action not yet implemented")
 
     def _handle_is_ip_ignored(self, param):
         # Implement the handler here
@@ -332,7 +331,6 @@ class CanaryConnector(BaseConnector):
             )
 
         # For now return Error with a message, in case of success we don't set the message, but use the summary
-        # return action_result.set_status(phantom.APP_ERROR, "Action not yet implemented")
 
     def _handle_on_poll(self, param):
         # Implement the handler here
@@ -378,9 +376,6 @@ class CanaryConnector(BaseConnector):
             rawFields["deviceExternalId"] = incident["description"]["node_id"]
             rawFields["externalId"] = incident["id"]
             artifact["cef"] = rawFields
-            # artifact['cef_types'] = {'id': [ "threatstream incident id" ],
-            #             'organization_id': [ "threatstream organization id" ]
-            #                          }
             container["artifacts"].append(artifact)
             if len(incident["description"]["events"]) >= 1:
                 for event in incident["description"]["events"]:
@@ -408,7 +403,6 @@ class CanaryConnector(BaseConnector):
         return action_result.set_status(phantom.APP_SUCCESS)
 
         # For now return Error with a message, in case of success we don't set the message, but use the summary
-        # return action_result.set_status(phantom.APP_ERROR, "Action not yet implemented")
 
     def _handle_update_incident(self, param):
         # Implement the handler here
@@ -429,7 +423,6 @@ class CanaryConnector(BaseConnector):
             endpoint = "/incident/unacknowledge"
 
         # Optional values should use the .get() function
-        # optional_parameter = param.get('optional_parameter', 'default_value')
 
         # make rest call
         ret_val, response = self._make_rest_call(
